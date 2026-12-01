@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { CountUp } from "@/components/count-up";
@@ -13,7 +14,24 @@ import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
 import { ScrollWords } from "@/components/scroll-words";
 import { StackCards } from "@/components/stack-cards";
-import { experience, projects, type Project } from "@/lib/projects";
+import { experience, projects, site, type Project } from "@/lib/projects";
+
+/* Canonical set here, not on the root layout: pages inherit alternates, so a
+   root canonical would point every page at the homepage. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/* Who this site is about, for search engines and AI answers. Only facts
+   that are already on the site. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: "Frontend Developer",
+  worksFor: { "@type": "Organization", name: "Transtak Pte Ltd" },
+  knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Grafana", "InfluxDB"],
+  sameAs: site.socials.filter((s) => s.href.startsWith("https://") && !s.href.includes("m.me")).map((s) => s.href),
+};
 
 /* The four builds that best show the range: hardware data, operations
    software, a product launch and a corporate site. The rest are on /projects. */
@@ -71,6 +89,10 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* ------------------------------------------------------------- Hero */}
       <HeroStage>
         <div className="grid flex-1 grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-[minmax(0,1fr)_clamp(300px,27vw,420px)] lg:grid-rows-[1fr_auto] lg:gap-y-12">

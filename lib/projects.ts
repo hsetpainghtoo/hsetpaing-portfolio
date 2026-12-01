@@ -135,6 +135,9 @@ export const experience = { years: YEARS, label: `${YEARS}+ years` } as const;
 
 export const site = {
   name: "Hset Paing Htoo",
+  /* The one production address. Canonicals, the sitemap and robots.txt all
+     read it, so switching to a custom domain is a one-line change. */
+  url: "https://hsetpaing-portfolio.vercel.app",
   email: "hsetpainghtoo218@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/hsetpainghtoo" },

@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 import "./globals.css"
+import { site } from "@/lib/projects"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -35,7 +36,7 @@ const instrumentSerif = Instrument_Serif({
 
 /* Must be the address the site is really served from: link previews fetch
    the share image from here, and a wrong host means no image at all. */
-const siteUrl = "https://hsetpaing-portfolio.vercel.app"
+const siteUrl = site.url
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

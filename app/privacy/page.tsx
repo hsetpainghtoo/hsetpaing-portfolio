@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy",
   description:
     "What this site collects, what happens to a message sent through the contact form, and how to have it removed.",
+  alternates: { canonical: "/privacy" },
 };
 
 const sections = [

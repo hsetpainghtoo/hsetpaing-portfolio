@@ -98,52 +98,100 @@ export const carePlans: {
   },
 ];
 
-/* Every other string on the page. In headings, *word* is set in the ember
+/* Every other string on the page. In headings, *words* are set in the ember
    serif italic; in body text, **words** are bold. */
 export const copy = {
   hero: {
-    title: "Your shop, open 24/7 *online.*",
-    sub: "I build websites for Myanmar businesses in Thailand, so customers can find you and message you easily.",
-    messenger: "Message me on Messenger",
-    viber: "Viber",
+    title: "Digital solutions built around *your business.*",
+    sub: "I build business websites, custom web applications, and practical digital tools that help teams serve customers, manage operations, and work more efficiently.",
+    primary: "Discuss a project",
+    secondary: "View selected work",
   },
-  problems: {
-    label: "Problems we *solve*",
+  services: {
+    label: "What I *build*",
     items: [
-      "Only a Facebook page, so you're hard to find on Google.",
-      "No website, so customers can't check your menu, prices or opening hours.",
-      "Customers can't reach you easily, so they go elsewhere.",
+      {
+        title: "Business & corporate websites",
+        text: "Professional, mobile-friendly websites that explain what your business offers, build trust, and make it easy for customers to contact you.",
+        examples: [
+          "Corporate and company websites",
+          "Small-business websites and landing pages",
+          "Product, service and multilingual pages",
+          "Contact forms, maps and messaging links",
+        ],
+        price: "Fixed-price package",
+        link: { label: "See the website package", href: "#website-package" },
+      },
+      {
+        title: "Custom web applications",
+        text: "Web-based tools designed around the way your business works, helping teams manage information and everyday operations in one place.",
+        examples: [
+          "Admin panels and management interfaces",
+          "Ordering and inventory workflows",
+          "Customer-facing and internal apps",
+          "Data entry and operational workflows",
+        ],
+        price: "Quoted per project",
+        note: "Features and scope are agreed for each project.",
+      },
+      {
+        title: "Dashboards & reporting",
+        text: "Clear dashboards that turn operational data into information your team can monitor, review, and act on.",
+        examples: [
+          "Analytics and operational dashboards",
+          "Tables, filters and reporting views",
+          "Exports and printable reports",
+          "Frequently refreshed data views",
+        ],
+        price: "Quoted per project",
+        note: "Live data depends on what your systems can provide.",
+      },
+      {
+        title: "Integrations, automation & industrial interfaces",
+        text: "Practical interfaces and integrations that connect business tools, operational data, and monitoring workflows.",
+        examples: [
+          "API and third-party integrations",
+          "AI chat experiences on websites",
+          "Workflow automation interfaces",
+          "IoT and industrial monitoring dashboards",
+        ],
+        price: "Quoted per project",
+        note: "Software and interfaces only, not hardware installation or control systems.",
+      },
     ],
   },
-  audience: {
-    label: "Built for *your* business",
+  work: {
+    label: "Selected *work*",
+    intro: "Real projects I have worked on as a frontend developer, from a customer-facing website to the tools behind daily operations.",
+    role: "My role",
+    view: "View project",
+    all: "View all work",
     items: [
       {
-        title: "Restaurants & tea shops",
-        text: "Show your menu, prices and opening hours so nearby customers find you on Google Maps and message you.",
+        project: "Myanmar Express Hub",
+        summary: "A multilingual website with an AI chat assistant that answers customer questions any time.",
+        role: "Frontend developer at Transtak Pte Ltd",
       },
       {
-        title: "Groceries & mini-marts",
-        text: "Let customers check what you stock, where you are and when you're open before they make the trip.",
+        project: "Wholesale Management System",
+        summary: "Customers order on WhatsApp, and stock, invoices and delivery routes are tracked in one system.",
+        role: "Frontend developer at Transtak Pte Ltd",
       },
       {
-        title: "Shops & local services",
-        text: "Phone shops, salons, tailors: one clear page with what you offer, your prices and how to reach you.",
-      },
-      {
-        title: "Agencies",
-        text: "Travel, document and job agencies: explain your services clearly and give people a trusted place to contact you.",
+        project: "Terminal Monitoring System",
+        summary: "Tank levels from a fuel terminal shown as certified volumes on a live dashboard, with alerts to engineers.",
+        role: "Frontend developer at Transtak Pte Ltd",
       },
     ],
   },
   packages: {
-    label: "Packages",
+    label: "Need a website for your *business?*",
+    intro: "A practical website package for restaurants, shops, agencies, and local businesses that want a professional place online for customers to find information and get in touch.",
+    name: "Starter website",
     soon: "Coming soon",
     interested: "Interested? Message me",
     popular: "Most popular",
     oneTime: "One-time payment",
-    start: "Start with a free chat",
-    /* Explains each Starter item on the featured card. */
     included: [
       {
         title: "5-page mobile website",
@@ -151,22 +199,31 @@ export const copy = {
       },
       {
         title: "Google Business Profile",
-        text: "Your free listing on Google Search and Maps, with your address, hours, photos and phone number. It's how people nearby find you.",
+        text: "Your free listing on Google Search and Maps, with your address, hours, photos and phone number. Setup depends on Google's eligibility and verification.",
       },
       {
         title: "Messenger, Viber & LINE buttons",
-        text: "One tap opens a chat, so customers can ask questions or order in the app they already use.",
+        text: "One tap opens a chat in the apps your customers already use, for the channels you choose.",
       },
       {
         title: "Basic SEO",
-        text: "Set up so Google understands what you sell and where you are, which helps you appear in local searches.",
+        text: "On-page setup so Google understands what you sell and where you are. It helps local searches, but no one can guarantee rankings.",
+      },
+      {
+        title: "2 rounds of changes",
+        text: "Two rounds of revisions before launch, so the site reads and looks right.",
+      },
+      {
+        title: "About 3–4 weeks",
+        text: "Counted from when your content arrives, and depending on how quickly changes are approved.",
       },
     ],
-    onTheWay: {
-      text: "Also on the way: automatic order and booking handling, and an AI chat assistant. Interested?",
-      link: "Message me",
+    notIncluded: {
+      label: "Not included:",
+      text: "online payments or e-commerce, custom back-end systems, professional photography, logo design and paid advertising.",
     },
-    terms: "50% to start, 50% at launch. Your domain and every account are registered in your name.",
+    terms: "50% to start, 50% at launch.",
+    ownership: "Your domain and project accounts are registered in your name, so you remain in control.",
     founding:
       "Founding offer: the first 2 businesses get the Starter website for **฿7,200** instead of ฿12,000, in exchange for a short video review after launch.",
   },
@@ -175,118 +232,133 @@ export const copy = {
     text: "A demo restaurant website I built to show what you'd get. It's a sample, not a real client.",
     button: "Open the sample site",
   },
-  timeline: {
-    label: "From chat to *launch*",
-    summary: "Plan on about 3–4 weeks from our first chat to launch.",
+  custom: {
+    label: "Have a more specific system in *mind?*",
+    text: "Not every project fits a standard website package. For custom applications, management dashboards, reporting tools, and integrations, let's discuss your workflow and define the right scope before preparing a proposal.",
+    note: "Custom projects are scoped and quoted on their own, not added to the website package. I review the requirements first, so I can tell you honestly whether I'm the right fit.",
+  },
+  process: {
+    label: "How a project *works*",
     steps: [
-      { title: "Free 15-minute chat about your business", duration: "Day 1" },
-      { title: "You send your content; I send a demo and a proposal", duration: "Up to 1 week" },
+      { title: "Discovery", text: "We discuss your goals, users, and requirements." },
+      { title: "Plan & proposal", text: "I outline the scope, deliverables, timeline, and cost." },
+      { title: "Design & development", text: "I build the agreed solution and share progress for review." },
       {
-        title: "I build the site; you review it, with 2 rounds of changes",
-        duration: "About 2 weeks",
+        title: "Testing & handover",
+        text: "We check the result, address agreed revisions, and hand over the project and accounts.",
       },
-      { title: "Launch, Google profile live, and handover of all accounts", duration: "1 day" },
+    ],
+    timing: [
+      {
+        label: "Starter website",
+        text: "About 3–4 weeks, counted from when your content arrives and depending on how quickly changes are approved.",
+      },
+      { label: "Custom projects", text: "The timeline is confirmed once we have defined the scope." },
     ],
   },
   needs: {
     label: "What I *need* from you",
-    items: [
-      "Your logo, if you have one",
-      "Photos of your shop, food or products (phone photos are fine to start)",
-      "Your menu or product list with prices",
-      "Opening hours, address and Google Maps location",
-      "The phone number and chat accounts customers should contact",
-    ],
+    website: {
+      title: "For a website",
+      items: [
+        "Your logo, if you have one",
+        "Photos of your shop, products or services",
+        "Your menu, product list or services, with prices",
+        "Opening hours, address and Google Maps location",
+        "The contact channels and details customers should use",
+      ],
+    },
+    custom: {
+      title: "For a custom project",
+      text: "We will first discuss your users, current process, required features, and any existing tools or data.",
+    },
   },
-  costs: {
+  support: {
     label: "Costs after *launch*",
-    items: [
-      "Domain name (your web address): ฿400–500 per year, registered in your name.",
-      "Hosting: free for a small site like this, on an account in your name.",
-      "The care plan is optional. Without it, your site stays online and stays yours.",
-    ],
+    domain: {
+      name: "Domain name",
+      value: "About ฿400–500 a year",
+      text: "Your web address, registered in your name. The exact price depends on the registrar and the domain ending you choose.",
+    },
+    hosting: {
+      name: "Hosting",
+      value: "Free for a small site",
+      text: "On a free plan, in an account in your name. Paid hosting or third-party services may cost extra where a project needs them.",
+    },
+    carePerMonth: " a month",
+    careText: "Optional. Without it, your site stays online and stays yours, and I quote changes as they come.",
   },
-  care: {
-    title: "Keep it *running*",
-    perMonth: "/mo",
-  },
-  whyMe: {
-    label: "Why *me*",
+  why: {
+    label: "Why work *with me*",
     items: [
+      { title: "Clear communication", text: "Burmese and English, explained without unnecessary jargon." },
       {
-        title: "I speak your language",
-        text: "Burmese and English, explained plainly, without tech jargon.",
+        title: "Practical engineering experience",
+        text: "I've worked on real business applications and monitoring interfaces, not only marketing websites.",
       },
       {
-        title: "You own everything",
-        text: "Your domain, website and accounts are registered in your name, not mine.",
+        title: "Transparent ownership",
+        text: "For the website package, your domain and accounts are registered in your name.",
       },
-      {
-        title: "Real projects behind it",
-        text: "I've built a wholesale ordering system run through WhatsApp and a multilingual website with an AI chat assistant.",
-        /** Links to the proof section further down. */
-        href: "#proof",
-      },
-    ],
-  },
-  proof: {
-    label: "Recent *work*",
-    see: "See the project",
-    items: [
-      {
-        project: "Wholesale Management System",
-        result: "Customers order on WhatsApp; stock, invoices and delivery routes update automatically.",
-      },
-      {
-        project: "Myanmar Express Hub",
-        result: "A simple website with an AI chat that answers customer questions any time.",
-      },
+      { title: "Built around your needs", text: "We agree the scope and deliverables before development starts." },
     ],
   },
   faq: {
     label: "Questions",
     items: [
       {
-        q: "Do I need any technical skills?",
-        a: "No. You send your content by chat, and I handle the setup. I'll also show you how to update your hours and photos on Google.",
+        q: "Do I need technical skills to work with you?",
+        a: "No. You tell me what you need in plain language, send your content by chat, and I handle the setup. I'll also show you how to update your hours and photos on Google.",
       },
       {
-        q: "I already have a Facebook page. Why do I need a website?",
+        q: "I already have a Facebook page. Why would I need a website?",
         a: "Keep your Facebook page. A website and Google profile help people find you on Google and Maps, and give them one clear place for your menu, prices and hours. The site links to your Facebook page.",
       },
       {
-        q: "Which languages can my website be in?",
+        q: "What kinds of projects do you take on?",
+        a: "Business websites, custom web applications, dashboards and reporting tools, and integrations between business tools. For anything beyond the website package, I review the requirements first and tell you honestly whether it's a good fit.",
+      },
+      {
+        q: "Can my website be in Burmese or English?",
         a: "English, Burmese, or both. Thai is possible if you provide the Thai text. I speak Burmese and English, so we can work together in Burmese.",
       },
       {
-        q: "Can I change things myself later?",
+        q: "Can you build a custom management system or dashboard?",
+        a: "Yes, scoped per project. I've worked on ordering, reporting and monitoring interfaces. We start with your users, current process and data, then I send a proposal with the scope, timeline and cost.",
+      },
+      {
+        q: "Can I update my website myself?",
         a: "Yes for your Google profile: I'll show you how to update hours, photos and contact details. For website changes, message me. The Basic care plan (฿1,400/month) includes 1 hour of edits each month; without it, I quote each change.",
       },
-      { q: "How do I pay?", a: "50% to start and 50% at launch, by bank transfer or PromptPay." },
       {
-        q: "How many changes are included?",
-        a: "2 rounds of changes before launch. Small fixes after launch are covered by the Basic care plan.",
+        q: "What is included in the website package, and what is not?",
+        a: "A 5-page mobile website, Google Business Profile setup, Messenger, Viber and LINE buttons, basic SEO, and 2 rounds of changes before launch. Not included: online payments or e-commerce, custom back-end systems, professional photography, logo design and paid advertising.",
       },
       {
-        q: "What isn't included?",
-        a: "Online payments, professional photography and logo design. Ask me if you need them.",
+        q: "How long does a project take?",
+        a: "A Starter website takes about 3–4 weeks from when your content arrives, depending on how quickly changes are approved. Custom projects get a timeline once the scope is defined.",
       },
       {
-        q: "Where are you based?",
-        a: "I'm based in Bangkok and work online with businesses anywhere in Thailand, by chat and video call.",
+        q: "How do payments work?",
+        a: "For the Starter website: 50% to start and 50% at launch, by bank transfer or PromptPay. Payment terms for custom projects are set out in the proposal.",
+      },
+      {
+        q: "Who owns the domain and website accounts?",
+        a: "You do. For the website package, your domain and accounts are registered in your name, and they are handed over at launch.",
+      },
+      {
+        q: "Do you provide ongoing maintenance?",
+        a: "Yes, as an option. The Basic care plan is ฿1,400 a month and covers uptime monitoring, backups and 1 hour of edits. Without it, your site stays online and I quote changes as they come.",
       },
     ],
   },
-  finalCta: {
-    label: "Not sure what you *need*?",
-    text: "Send me your Facebook page link. I'll tell you for free what's missing and what a website would add.",
-    button: "Message me on Messenger",
-  },
-  contact: {
-    label: "Let's talk",
-    text: "Free 15-minute chat in Burmese or English. I usually reply the same day.",
+  final: {
+    label: "Have a project in mind? *Let's talk.*",
+    text: "Tell me a little about what you want to build. We can start with a short conversation in Burmese or English and work out the next step.",
+    reply: "I usually reply the same day.",
     messenger: "Messenger",
     viber: "Viber",
     line: "LINE",
+    email: "Email",
   },
 } satisfies Record<string, Record<string, unknown>>;
