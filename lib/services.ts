@@ -1,4 +1,4 @@
-/* The services page reads everything from this file. Flip a flag to switch
+/* The /services and /pricing pages read everything from this file. Flip a flag to switch
    a package, care plan or section on; no other code needs to change.
    Anything in double curly braces is a fact the owner still has to fill in. */
 
@@ -98,9 +98,13 @@ export const carePlans: {
   },
 ];
 
-/* Every other string on the page. In headings, *words* are set in the ember
-   serif italic; in body text, **words** are bold. */
-export const copy = {
+/* In headings, *words* are set in the ember serif italic; in body text,
+   **words** are bold. Services explains what can be built; pricing carries
+   the priced offer. Keep prices, terms and the package FAQ on pricing only. */
+
+const contactLine = "Or reach me on Viber, LINE or email.";
+
+export const servicesCopy = {
   hero: {
     title: "Digital solutions built around *your business.*",
     sub: "I build business websites, custom web applications, and practical digital tools that help teams serve customers, manage operations, and work more efficiently.",
@@ -108,7 +112,7 @@ export const copy = {
     secondary: "View selected work",
   },
   services: {
-    label: "What I *build*",
+    label: "What I can *build*",
     items: [
       {
         title: "Business & corporate websites",
@@ -116,11 +120,12 @@ export const copy = {
         examples: [
           "Corporate and company websites",
           "Small-business websites and landing pages",
-          "Product, service and multilingual pages",
+          "Product and service pages",
+          "Multilingual websites",
           "Contact forms, maps and messaging links",
         ],
-        price: "Fixed-price package",
-        link: { label: "See the website package", href: "#website-package" },
+        tag: "Fixed-price package",
+        link: { label: "Explore website pricing", href: "/pricing" },
       },
       {
         title: "Custom web applications",
@@ -128,14 +133,14 @@ export const copy = {
         examples: [
           "Admin panels and management interfaces",
           "Ordering and inventory workflows",
-          "Customer-facing and internal apps",
+          "Internal business applications",
           "Data entry and operational workflows",
         ],
-        price: "Quoted per project",
+        tag: "Quoted per project",
         note: "Features and scope are agreed for each project.",
       },
       {
-        title: "Dashboards & reporting",
+        title: "Dashboards & reporting interfaces",
         text: "Clear dashboards that turn operational data into information your team can monitor, review, and act on.",
         examples: [
           "Analytics and operational dashboards",
@@ -143,7 +148,7 @@ export const copy = {
           "Exports and printable reports",
           "Frequently refreshed data views",
         ],
-        price: "Quoted per project",
+        tag: "Quoted per project",
         note: "Live data depends on what your systems can provide.",
       },
       {
@@ -155,7 +160,7 @@ export const copy = {
           "Workflow automation interfaces",
           "IoT and industrial monitoring dashboards",
         ],
-        price: "Quoted per project",
+        tag: "Quoted per project",
         note: "Software and interfaces only, not hardware installation or control systems.",
       },
     ],
@@ -184,9 +189,69 @@ export const copy = {
       },
     ],
   },
+  process: {
+    label: "How I *work*",
+    steps: [
+      { title: "Understand", text: "We discuss the business, its users, the goals and the problem to solve." },
+      { title: "Plan", text: "We agree on the scope, features, timeline and deliverables." },
+      { title: "Build", text: "I develop the solution and share progress along the way." },
+      { title: "Review & launch", text: "We test and refine the agreed work, then prepare it for delivery." },
+    ],
+    note: "Timelines depend on scope and are confirmed in the project proposal.",
+  },
+  tech: {
+    label: "Tools I *work with*",
+    groups: [
+      { title: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+      { title: "Back end & data", items: ["Node.js", "Express", "Prisma", "PostgreSQL", "Python", "FastAPI"] },
+      { title: "Monitoring & delivery", items: ["InfluxDB", "Grafana", "Telegraf", "Modbus", "Docker"] },
+    ],
+  },
+  bridge: {
+    label: "Looking for a business *website?*",
+    text: "Explore the website offer, included features, and clear pricing for small businesses.",
+    button: "View pricing",
+  },
+  final: {
+    label: "Have a project in *mind?*",
+    text: "Tell me what you are trying to build or improve. We can discuss the goals, possible approach, and next steps.",
+    button: "Discuss a project",
+    others: contactLine,
+    reply: "I usually reply the same day.",
+  },
+} satisfies Record<string, Record<string, unknown>>;
+
+export const pricingCopy = {
+  hero: {
+    title: "Website solutions for growing *businesses.*",
+    sub: "A practical website to help customers discover your business, understand what you offer, and get in touch, with clear pricing and no unnecessary complexity.",
+    primary: "Ask about this package",
+    secondary: "See what's included",
+  },
+  audience: {
+    label: "Built for *your* business",
+    intro: "One clear place online for your business information, products or services, location, opening hours and contact methods.",
+    items: [
+      {
+        title: "Restaurants & tea shops",
+        text: "Show your menu, prices and opening hours so nearby customers find you on Google Maps and message you.",
+      },
+      {
+        title: "Groceries & mini-marts",
+        text: "Let customers check what you stock, where you are and when you're open before they make the trip.",
+      },
+      {
+        title: "Shops & local services",
+        text: "Phone shops, salons, tailors: one clear page with what you offer, your prices and how to reach you.",
+      },
+      {
+        title: "Agencies",
+        text: "Travel, document and job agencies: explain your services clearly and give people a trusted place to contact you.",
+      },
+    ],
+  },
   packages: {
-    label: "Need a website for your *business?*",
-    intro: "A practical website package for restaurants, shops, agencies, and local businesses that want a professional place online for customers to find information and get in touch.",
+    label: "Transparent pricing. No *surprises.*",
     name: "Starter website",
     soon: "Coming soon",
     interested: "Interested? Message me",
@@ -215,15 +280,23 @@ export const copy = {
       },
       {
         title: "About 3–4 weeks",
-        text: "Counted from when your content arrives, and depending on how quickly changes are approved.",
+        text: "Counted from when the scope is agreed and your content arrives, and depending on how quickly changes are approved.",
       },
     ],
-    notIncluded: {
-      label: "Not included:",
-      text: "online payments or e-commerce, custom back-end systems, professional photography, logo design and paid advertising.",
-    },
-    terms: "50% to start, 50% at launch.",
-    ownership: "Your domain and project accounts are registered in your name, so you remain in control.",
+    extras: [
+      {
+        label: "Paid separately",
+        text: "Your domain name, about ฿400–500 a year. Paid hosting or third-party services, only if your site needs them.",
+      },
+      {
+        label: "Not included",
+        text: "Online payments or e-commerce, custom back-end systems, professional photography, logo design and paid advertising.",
+      },
+      {
+        label: "Discussed separately",
+        text: "Copywriting, and translation into Thai. A Thai version is possible when you provide the Thai text.",
+      },
+    ],
     founding:
       "Founding offer: the first 2 businesses get the Starter website for **฿7,200** instead of ฿12,000, in exchange for a short video review after launch.",
   },
@@ -232,133 +305,108 @@ export const copy = {
     text: "A demo restaurant website I built to show what you'd get. It's a sample, not a real client.",
     button: "Open the sample site",
   },
-  custom: {
-    label: "Have a more specific system in *mind?*",
-    text: "Not every project fits a standard website package. For custom applications, management dashboards, reporting tools, and integrations, let's discuss your workflow and define the right scope before preparing a proposal.",
-    note: "Custom projects are scoped and quoted on their own, not added to the website package. I review the requirements first, so I can tell you honestly whether I'm the right fit.",
+  care: {
+    label: "Optional *maintenance*",
+    intro: "The website is a one-time fee. Maintenance is a separate, optional monthly plan.",
+    billing: "Optional, billed monthly",
+    perMonth: " / month",
+    covers: "What it covers",
+    beyond: "Anything beyond 1 hour of edits a month is quoted before I start.",
+    without: "Not required. Without it, your site stays online and stays yours, and I quote changes as they come.",
   },
   process: {
-    label: "How a project *works*",
+    label: "How it *works*",
     steps: [
-      { title: "Discovery", text: "We discuss your goals, users, and requirements." },
-      { title: "Plan & proposal", text: "I outline the scope, deliverables, timeline, and cost." },
-      { title: "Design & development", text: "I build the agreed solution and share progress for review." },
+      { title: "Initial discussion", text: "We talk about your business and what the website needs to do." },
+      { title: "Content & confirmation", text: "We confirm the pages, content, scope and quote." },
+      { title: "Design & development", text: "I build the agreed website." },
       {
-        title: "Testing & handover",
-        text: "We check the result, address agreed revisions, and hand over the project and accounts.",
+        title: "Review & launch",
+        text: "You give feedback, I complete the agreed revisions, and the site goes live.",
       },
     ],
-    timing: [
-      {
-        label: "Starter website",
-        text: "About 3–4 weeks, counted from when your content arrives and depending on how quickly changes are approved.",
-      },
-      { label: "Custom projects", text: "The timeline is confirmed once we have defined the scope." },
-    ],
+    timing: "About 3–4 weeks in total, counted from when the scope is agreed and your content arrives, and depending on how quickly changes are approved.",
   },
   needs: {
     label: "What I *need* from you",
-    website: {
-      title: "For a website",
-      items: [
-        "Your logo, if you have one",
-        "Photos of your shop, products or services",
-        "Your menu, product list or services, with prices",
-        "Opening hours, address and Google Maps location",
-        "The contact channels and details customers should use",
-      ],
-    },
-    custom: {
-      title: "For a custom project",
-      text: "We will first discuss your users, current process, required features, and any existing tools or data.",
-    },
-  },
-  support: {
-    label: "Costs after *launch*",
-    domain: {
-      name: "Domain name",
-      value: "About ฿400–500 a year",
-      text: "Your web address, registered in your name. The exact price depends on the registrar and the domain ending you choose.",
-    },
-    hosting: {
-      name: "Hosting",
-      value: "Free for a small site",
-      text: "On a free plan, in an account in your name. Paid hosting or third-party services may cost extra where a project needs them.",
-    },
-    carePerMonth: " a month",
-    careText: "Optional. Without it, your site stays online and stays yours, and I quote changes as they come.",
-  },
-  why: {
-    label: "Why work *with me*",
     items: [
-      { title: "Clear communication", text: "Burmese and English, explained without unnecessary jargon." },
+      "Your business name and contact details",
+      "Your logo and brand colours, if you have them",
+      "A short description of your business, and your products or services with prices",
+      "Photos you have permission to use (phone photos are fine to start)",
+      "Your address, opening hours and Google Maps location",
+      "The contact channels customers should use",
+    ],
+    access: "If I need access to an account, you add me as a collaborator or manager. Please don't send me your passwords.",
+  },
+  terms: {
+    label: "Payment & *ownership*",
+    items: [
+      { title: "Payment", text: "50% to start and 50% at launch, by bank transfer or PromptPay." },
       {
-        title: "Practical engineering experience",
-        text: "I've worked on real business applications and monitoring interfaces, not only marketing websites.",
+        title: "Ownership",
+        text: "Your domain and website accounts are registered in your name, not mine, and handed over at launch.",
       },
       {
-        title: "Transparent ownership",
-        text: "For the website package, your domain and accounts are registered in your name.",
+        title: "Third-party costs",
+        text: "Services you choose to add, such as paid hosting or apps, are billed by their providers to you.",
       },
-      { title: "Built around your needs", text: "We agree the scope and deliverables before development starts." },
     ],
   },
   faq: {
     label: "Questions",
     items: [
       {
-        q: "Do I need technical skills to work with you?",
-        a: "No. You tell me what you need in plain language, send your content by chat, and I handle the setup. I'll also show you how to update your hours and photos on Google.",
+        q: "What is included in the website price?",
+        a: "A 5-page mobile website, Google Business Profile setup, Messenger, Viber and LINE buttons, basic SEO, and 2 rounds of changes before launch.",
       },
       {
-        q: "I already have a Facebook page. Why would I need a website?",
+        q: "Is the price a one-time payment?",
+        a: "Yes. ฿12,000 covers building and launching the website. Ongoing costs are only your domain (about ฿400–500 a year), any paid services you choose, and the Basic care plan if you want it.",
+      },
+      {
+        q: "Are domain and hosting included?",
+        a: "The domain is paid separately: about ฿400–500 a year depending on the registrar and ending, registered in your name. Hosting is free for a small site like this, on an account in your name. Paid hosting or third-party services may cost extra where a site needs them.",
+      },
+      {
+        q: "How long does the website take?",
+        a: "About 3–4 weeks, counted from when the scope is agreed and your content arrives, and depending on how quickly changes are approved.",
+      },
+      {
+        q: "What content do I need to provide?",
+        a: "Your business details, logo if you have one, a description with your products or services and prices, photos you have permission to use, your address and opening hours, and the contact channels customers should use.",
+      },
+      {
+        q: "Can I request changes after launch?",
+        a: "Yes. The Basic care plan includes 1 hour of edits each month; without it, I quote each change. You can update hours, photos and contact details on your Google profile yourself, and I'll show you how.",
+      },
+      {
+        q: "Who owns the domain and website accounts?",
+        a: "You do. Your domain and website accounts are registered in your name and handed over at launch.",
+      },
+      {
+        q: "Is maintenance required?",
+        a: "No. The care plan is optional. Without it, your site stays online and stays yours.",
+      },
+      {
+        q: "Can you add online ordering, booking, or payments?",
+        a: "Not as part of the Starter package. Ordering, booking and payment features are custom work, so we discuss them separately and I quote them on their own.",
+      },
+      {
+        q: "I already have a Facebook page. Why do I need a website?",
         a: "Keep your Facebook page. A website and Google profile help people find you on Google and Maps, and give them one clear place for your menu, prices and hours. The site links to your Facebook page.",
-      },
-      {
-        q: "What kinds of projects do you take on?",
-        a: "Business websites, custom web applications, dashboards and reporting tools, and integrations between business tools. For anything beyond the website package, I review the requirements first and tell you honestly whether it's a good fit.",
       },
       {
         q: "Can my website be in Burmese or English?",
         a: "English, Burmese, or both. Thai is possible if you provide the Thai text. I speak Burmese and English, so we can work together in Burmese.",
       },
-      {
-        q: "Can you build a custom management system or dashboard?",
-        a: "Yes, scoped per project. I've worked on ordering, reporting and monitoring interfaces. We start with your users, current process and data, then I send a proposal with the scope, timeline and cost.",
-      },
-      {
-        q: "Can I update my website myself?",
-        a: "Yes for your Google profile: I'll show you how to update hours, photos and contact details. For website changes, message me. The Basic care plan (฿1,400/month) includes 1 hour of edits each month; without it, I quote each change.",
-      },
-      {
-        q: "What is included in the website package, and what is not?",
-        a: "A 5-page mobile website, Google Business Profile setup, Messenger, Viber and LINE buttons, basic SEO, and 2 rounds of changes before launch. Not included: online payments or e-commerce, custom back-end systems, professional photography, logo design and paid advertising.",
-      },
-      {
-        q: "How long does a project take?",
-        a: "A Starter website takes about 3–4 weeks from when your content arrives, depending on how quickly changes are approved. Custom projects get a timeline once the scope is defined.",
-      },
-      {
-        q: "How do payments work?",
-        a: "For the Starter website: 50% to start and 50% at launch, by bank transfer or PromptPay. Payment terms for custom projects are set out in the proposal.",
-      },
-      {
-        q: "Who owns the domain and website accounts?",
-        a: "You do. For the website package, your domain and accounts are registered in your name, and they are handed over at launch.",
-      },
-      {
-        q: "Do you provide ongoing maintenance?",
-        a: "Yes, as an option. The Basic care plan is ฿1,400 a month and covers uptime monitoring, backups and 1 hour of edits. Without it, your site stays online and I quote changes as they come.",
-      },
     ],
   },
   final: {
-    label: "Have a project in mind? *Let's talk.*",
-    text: "Tell me a little about what you want to build. We can start with a short conversation in Burmese or English and work out the next step.",
+    label: "Ready to bring your business *online?*",
+    text: "Share a little about your business and the website you need. I'll help you understand the next steps.",
+    button: "Ask about this package",
+    others: contactLine,
     reply: "I usually reply the same day.",
-    messenger: "Messenger",
-    viber: "Viber",
-    line: "LINE",
-    email: "Email",
   },
 } satisfies Record<string, Record<string, unknown>>;

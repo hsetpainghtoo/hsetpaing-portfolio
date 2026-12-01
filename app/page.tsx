@@ -142,11 +142,11 @@ export default function HomePage() {
               </PillLink>
             </div>
             <Link
-              href="/services"
+              href="/pricing"
               className="rise-in group mt-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
               style={d(900)}
             >
-              Business owner? See my services
+              Business owner? See website pricing
               <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
