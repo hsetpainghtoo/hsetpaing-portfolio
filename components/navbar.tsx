@@ -11,6 +11,7 @@ import { site } from "@/lib/projects";
 const links = [
   { name: "Work", href: "/projects" },
   { name: "Services", href: "/services" },
+  { name: "Pricing", href: "/pricing" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];

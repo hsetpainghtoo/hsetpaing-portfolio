@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const title = "Web Development & Digital Solutions in Bangkok";
+const title = "Services: Web Development & Digital Solutions";
 const description =
-  "Business websites, custom web applications, dashboards and integrations from Bangkok-based frontend developer Hset Paing Htoo, including a fixed-price website package for small businesses.";
+  "Explore web development services from Bangkok-based frontend developer Hset Paing Htoo, including business websites, custom web applications, dashboards, reporting interfaces, and practical integrations.";
 
 /* Social tags are set again here: the root ones describe the hiring site,
    and this link is the one shared with clients. Setting them
