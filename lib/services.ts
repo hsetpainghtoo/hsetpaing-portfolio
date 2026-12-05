@@ -227,6 +227,36 @@ export const pricingCopy = {
     sub: "A practical website to help customers discover your business, understand what you offer, and get in touch, with clear pricing and no unnecessary complexity.",
     primary: "Ask about this package",
     secondary: "See what's included",
+    /* The hero's preview: common questions on the left, an example site on
+       the right. The chat is a demo; it says so and points to Messenger. */
+    chat: {
+      title: "Starter website",
+      subtitle: "Common questions, answered",
+      placeholder: "Ask about the package...",
+      send: "Send",
+      messages: [
+        { from: "user", text: "How much is a website for my shop?" },
+        {
+          from: "me",
+          text: "The Starter website is ฿12,000, paid once. It includes a 5-page mobile site, Google Business Profile setup, Messenger, Viber and LINE buttons, and basic SEO.",
+        },
+        { from: "user", text: "How long does it take?" },
+        {
+          from: "me",
+          text: "About 3–4 weeks, once we've agreed the scope and you've sent your content.",
+        },
+      ],
+      reply: "This box is only a preview, so I won't see what you type here. Send your question on Messenger and I'll reply, usually the same day.",
+      replyLink: "Open Messenger",
+    },
+    preview: {
+      label: "Example of a Starter website",
+      brand: "Your Shop",
+      nav: ["Home", "Menu", "About", "Location", "Contact"],
+      cta: "Message us",
+      title: "Your shop, open *24/7* online.",
+      text: "Menu, prices, opening hours and a one-tap chat, all in one place.",
+    },
   },
   audience: {
     label: "Built for *your* business",
