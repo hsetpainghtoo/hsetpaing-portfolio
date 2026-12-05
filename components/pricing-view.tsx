@@ -1,7 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Briefcase,
@@ -14,6 +12,7 @@ import {
 } from "lucide-react";
 import { ChatLink, ClosingPanel, Heading, Rich, gap, shell } from "@/components/offer-ui";
 import { PillLink } from "@/components/pill-link";
+import { PricingHero } from "@/components/pricing-hero";
 import { Reveal } from "@/components/reveal";
 import { carePlans, packages, pricingCopy as copy, servicesConfig } from "@/lib/services";
 import { site } from "@/lib/projects";
@@ -25,7 +24,6 @@ const enabledCare = carePlans.filter((p) => servicesConfig.carePlans[p.id]);
 /* One package on: a single wide card. Two or more: the comparison grid. */
 const featured = enabledPackages.length === 1 ? enabledPackages[0] : null;
 const audienceIcons = [UtensilsCrossed, ShoppingBasket, Store, Briefcase];
-const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 const tierName = (id: string) => id[0].toUpperCase() + id.slice(1);
 const digits = (price: string) => price.replace(/[^0-9]/g, "");
 /* next/image only takes a /public path or a full URL; a placeholder in
@@ -83,56 +81,9 @@ export function PricingView() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd).replace(/</g, "\\u003c") }}
       />
 
+      <PricingHero />
+
       <div className="glass-field">
-        {/* ------------------------------------------------------------ Hero */}
-        <section className={cn(shell, "grid gap-12 pb-20 pt-36 md:pb-28 md:pt-44 lg:grid-cols-12 lg:items-end lg:gap-10")}>
-          <div className="lg:col-span-7">
-            <h1 className="display rise-in pb-1 text-[clamp(2.5rem,5.4vw,4.75rem)]" style={d(150)}>
-              <Rich text={copy.hero.title} />
-            </h1>
-            <p className="rise-in mt-6 max-w-[38rem] text-lg leading-relaxed text-muted-foreground" style={d(300)}>
-              {copy.hero.sub}
-            </p>
-            <div className="rise-in mt-8 flex flex-col gap-3 min-[420px]:flex-row" style={d(450)}>
-              <PillLink href={contact.messenger} className="justify-between">
-                {copy.hero.primary}
-              </PillLink>
-              <a
-                href="#package"
-                className="press-feedback liquid-glass glass-lens group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-medium transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                {copy.hero.secondary}
-                <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* The two prices, side by side: one is paid once, one is optional. */}
-          {featured && (
-            <dl className="rise-in liquid-glass grid gap-6 rounded-[2rem] p-7 md:p-8 lg:col-span-5" style={d(520)}>
-              <div>
-                <dt className="text-sm text-muted-foreground">{copy.packages.name}</dt>
-                <dd className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                  <span className="text-5xl font-medium tracking-[-0.04em] md:text-6xl">{featured.price}</span>
-                  <span className="text-muted-foreground">{copy.packages.oneTime}</span>
-                </dd>
-              </div>
-              {enabledCare.map((plan) => (
-                <div key={plan.id} className="border-t border-foreground/10 pt-6">
-                  <dt className="text-sm text-muted-foreground">{plan.name} care plan</dt>
-                  <dd className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                    <span className="text-2xl font-medium tracking-[-0.03em]">
-                      {plan.price}
-                      <span className="text-base text-muted-foreground">{copy.care.perMonth}</span>
-                    </span>
-                    <span className="text-sm text-muted-foreground">{copy.care.billing}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </section>
-
         {/* -------------------------------------------------------- Audience */}
         <section className={cn(shell, gap)}>
           <Heading text={copy.audience.label} />

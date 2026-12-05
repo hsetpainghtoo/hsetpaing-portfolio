@@ -794,3 +794,47 @@ html {
   }
 }
 
+
+/* Pricing hero drift: the preview rises, and the flowers in front of it
+   rise faster, as the hero scrolls through the viewport. A scroll-driven
+   animation, so no scroll listener; still where unsupported or with
+   reduced motion. Uses `translate`, which leaves Tailwind transforms alone. */
+@keyframes drift-preview {
+  from { translate: 0 120px; }
+  to { translate: 0 -120px; }
+}
+
+@keyframes drift-flowers {
+  from { translate: 0 200px; }
+  to { translate: 0 -200px; }
+}
+
+@keyframes drift-flowers-sm {
+  from { translate: 0 80px; }
+  to { translate: 0 -40px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pricing-hero {
+      view-timeline-name: --pricing-hero;
+    }
+
+    .pricing-hero-preview,
+    .pricing-hero-flowers {
+      animation: drift-preview linear both;
+      animation-timeline: --pricing-hero;
+      animation-range: cover;
+    }
+
+    .pricing-hero-flowers {
+      animation-name: drift-flowers-sm;
+    }
+
+    @media (min-width: 768px) {
+      .pricing-hero-flowers {
+        animation-name: drift-flowers;
+      }
+    }
+  }
+}
