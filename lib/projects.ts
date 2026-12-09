@@ -7,13 +7,32 @@ export interface Project {
   tagline: string;
   description: string;
   image: string;
+  /** Defaults to "<title> interface". */
+  imageAlt?: string;
   technologies: string[];
   /** "#" means there is nothing public to link to. */
   liveUrl: string;
   githubUrl: string;
+  /** Shown as a badge beside the title. Leave out for finished work. */
+  status?: "Beta";
 }
 
 export const projects: Project[] = [
+  {
+    title: "Underhood",
+    kind: "Creator marketplace",
+    status: "Beta",
+    tagline:
+      "Developers show what they built for free, and earn when readers pay to see how it was built.",
+    description:
+      "A showcase platform for vibe-coded software projects. Every project page is free to read; a one-time Stripe Checkout payment unlocks the creator's deep dive into its architecture, data flow and tech debt. Creators write that report with their own AI coding tool from a ready-made prompt, and each upload is format-checked and scanned for leaked secrets before it can be published. Paid sections are rendered on the server only after an access check, so locked content never reaches the browser. Currently in beta, with payments in Stripe test mode.",
+    image: "/underhood_project.png",
+    imageAlt:
+      "Underhood home page: the headline \"See what's under the hood.\" beside four stacked layers labelled Interface, Server, Database and Payments",
+    technologies: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Stripe", "Three.js"],
+    liveUrl: "https://underhood-app.vercel.app",
+    githubUrl: "#",
+  },
   {
     title: "Terminal Monitoring System",
     kind: "Industrial monitoring",
@@ -38,6 +57,21 @@ export const projects: Project[] = [
     image: "/wholesale_management_project.png",
     technologies: ["Next.js", "TypeScript", "Express", "Prisma", "PostgreSQL", "TanStack Query", "Zod", "Docker"],
     liveUrl: "#",
+    githubUrl: "#",
+  },
+  {
+    title: "LayerUp",
+    kind: "Marketplace platform",
+    status: "Beta",
+    tagline:
+      "Makers sell 3D print files, and buyers preview, pay and download them in one place.",
+    description:
+      "A marketplace for 3D printing, in active development. Makers upload STL and 3MF files and publish them free or paid. Buyers search the catalogue, turn free models around in a 3D viewer in the browser, and download what they own from a personal library. Paid files stay in private storage behind short-lived signed links, and each sale is recorded in a ledger with the platform fee shown separately. Card checkout is built on Stripe. Printed items, custom requests and AI image-to-3D are next on the roadmap.",
+    image: "/layerup_project.png",
+    imageAlt:
+      "LayerUp home page: the headline \"Download it. Buy it. Get it printed.\" beside a vase drawn in printed layers",
+    technologies: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Three.js", "Prisma", "PostgreSQL", "Stripe", "Cloudflare R2"],
+    liveUrl: "https://layerup-print.vercel.app",
     githubUrl: "#",
   },
   {

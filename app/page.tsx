@@ -34,8 +34,9 @@ const personJsonLd = {
 };
 
 /* The four builds that best show the range: hardware data, operations
-   software, a product launch and a corporate site. The rest are on /projects. */
-const featured = projects.slice(0, 4);
+   software, a product launch and a corporate site. Betas are left out, and the
+   rest are on /projects. */
+const featured = projects.filter((p) => !p.status).slice(0, 4);
 
 /* Only tools that appear in shipped work on the projects page, split so the
    second group reads as situational rather than claiming equal fluency. */
@@ -76,7 +77,7 @@ const toolkit = [
 ];
 
 /* Figures derived from the real project list and start date, not invented. */
-const liveCount = projects.filter((p) => p.liveUrl !== "#").length;
+const liveCount = projects.filter((p) => p.liveUrl !== "#" && !p.status).length;
 
 const stats = [
   { value: String(projects.length), label: "Projects shipped" },

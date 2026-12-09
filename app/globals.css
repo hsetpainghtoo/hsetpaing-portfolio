@@ -804,14 +804,11 @@ html {
   to { translate: 0 -120px; }
 }
 
+/* In the image's own height, ending at 0: it rises faster than the preview
+   but its bottom edge never lifts off the bottom of the hero. */
 @keyframes drift-flowers {
-  from { translate: 0 200px; }
-  to { translate: 0 -200px; }
-}
-
-@keyframes drift-flowers-sm {
-  from { translate: 0 80px; }
-  to { translate: 0 -40px; }
+  from { translate: 0 90%; }
+  to { translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -828,13 +825,7 @@ html {
     }
 
     .pricing-hero-flowers {
-      animation-name: drift-flowers-sm;
-    }
-
-    @media (min-width: 768px) {
-      .pricing-hero-flowers {
-        animation-name: drift-flowers;
-      }
+      animation-name: drift-flowers;
     }
   }
 }

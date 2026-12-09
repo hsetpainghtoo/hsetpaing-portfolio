@@ -133,11 +133,11 @@ export function PricingHero() {
         src="/pricing-flowers.webp"
         alt=""
         aria-hidden="true"
-        width={2400}
-        height={446}
+        width={1920}
+        height={400}
         sizes="100vw"
         quality={75}
-        className="pricing-hero-flowers pointer-events-none absolute inset-x-0 -bottom-6 z-30 w-full select-none sm:-bottom-10 lg:-bottom-16"
+        className="pricing-hero-flowers pointer-events-none absolute inset-x-0 bottom-0 z-30 w-full translate-y-[40%] select-none"
       />
     </section>
   );

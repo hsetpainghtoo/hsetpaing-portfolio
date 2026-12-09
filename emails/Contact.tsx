@@ -10,15 +10,20 @@ import {
 import * as React from "react";
 
 interface PortfolioContactEmailProps {
-  name: string;
+  name?: string;
   email: string;
-  message: string;
+  message?: string;
+  /** Set by the quick enquiry form, which has no name or message. */
+  need?: string;
+  size?: string;
 }
 
 export const ContactEmail = ({
   name,
   email,
   message,
+  need,
+  size,
 }: PortfolioContactEmailProps) => {
   const main = {
     backgroundColor: '#f8fafc',
@@ -163,19 +168,23 @@ export const ContactEmail = ({
               Contact Information
             </Heading>
             <Section style={{ width: "100%" }}>
-              <ContactItem label="Full Name" value={name} />
+              {name && <ContactItem label="Full Name" value={name} />}
+              {need && <ContactItem label="What they need" value={need} />}
+              {size && <ContactItem label="Project size" value={size} />}
               <ContactItem label="Email Address" value={email} isEmail />
             </Section>
 
             {/* Message */}
-            <Section style={{ margin: '32px 0' }}>
-              <Heading style={sectionTitle}>
-                Message Details
-              </Heading>
-              <Section style={messageBox}>
-                {message}
+            {message && (
+              <Section style={{ margin: '32px 0' }}>
+                <Heading style={sectionTitle}>
+                  Message Details
+                </Heading>
+                <Section style={messageBox}>
+                  {message}
+                </Section>
               </Section>
-            </Section>
+            )}
 
             {/* Action Required */}
             <Section style={actionSection}>
