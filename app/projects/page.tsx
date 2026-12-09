@@ -70,7 +70,7 @@ export default function ProjectsPage() {
                   )}
                   <Image
                     src={project.image}
-                    alt={`${project.title} interface`}
+                    alt={project.imageAlt ?? `${project.title} interface`}
                     fill
                     sizes="(min-width: 1024px) 56vw, (min-width: 768px) 46vw, 92vw"
                     quality={70}
@@ -91,6 +91,14 @@ export default function ProjectsPage() {
 
                   <h2 className="mt-4 text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.035em]">
                     {project.title}
+                    {project.status && (
+                      <>
+                        {" "}
+                        <span className="ml-1.5 inline-block rounded-full border border-foreground/30 px-2.5 py-1 align-middle text-xs leading-none tracking-normal">
+                          {project.status}
+                        </span>
+                      </>
+                    )}
                   </h2>
                   <p className="measure mt-3 text-lg leading-snug tracking-[-0.01em]">
                     {project.tagline}
