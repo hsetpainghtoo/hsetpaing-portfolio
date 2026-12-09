@@ -3,12 +3,20 @@ import nodemailer from 'nodemailer';
 import { z } from 'zod';
 import { render } from '@react-email/components';
 import ContactEmail from '../../../emails/Contact';
+import { enquiryNeeds, enquirySizes } from '@/lib/enquiry';
 
 // Define validation schema to match frontend
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  message: z.string().min(5, "Message must be at least 5 characters"),
+});
+
+// The three-step form in the footer: two taps and an email address
+const enquirySchema = z.object({
+  need: z.enum(enquiryNeeds),
+  size: z.enum(enquirySizes),
+  email: z.string().email("Please enter a valid email address"),
 });
 
 export async function POST(request: Request) {
@@ -16,7 +24,7 @@ export async function POST(request: Request) {
     const body = await request.json();
 
     // Validate request body
-    const validatedData = contactSchema.parse(body);
+    const validatedData = (body?.need === undefined ? contactSchema : enquirySchema).parse(body);
 
     // const file = formData.get('attachment') as File | null;
     // let attachments = [];
@@ -41,20 +49,16 @@ export async function POST(request: Request) {
     });
 
     // Render React Email to HTML string
-    const emailHtml = await render(
-      ContactEmail({
-        name: validatedData.name,
-        email: validatedData.email,
-        message: validatedData.message
-      })
-    );
+    const emailHtml = await render(ContactEmail(validatedData));
 
     // Email Content
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: process.env.EMAIL_USER, // Send to self (portfolio owner)
       replyTo: validatedData.email,
-      subject: `New Contact Form Submission from ${validatedData.name} on Portfolio`,
+      subject: 'need' in validatedData
+        ? `New enquiry: ${validatedData.need}, ${validatedData.size}`
+        : `New Contact Form Submission from ${validatedData.name} on Portfolio`,
       html: emailHtml,
       // attachments: attachments.length > 0 ? attachments : undefined,
     };

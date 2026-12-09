@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BackgroundVideo } from "@/components/background-video";
-import { Magnetic } from "@/components/magnetic";
-import { PillLink } from "@/components/pill-link";
+import { QuickEnquiry } from "@/components/quick-enquiry";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/lib/projects";
 
@@ -68,16 +67,11 @@ export function Footer() {
           </h2>
         </Reveal>
 
-        <Reveal
-          delay={100}
-          className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center md:mt-16"
-        >
-          <Magnetic>
-            <PillLink href="/contact">Start a conversation</PillLink>
-          </Magnetic>
+        <Reveal delay={100} className="mt-12 md:mt-16">
+          <QuickEnquiry />
           <a
             href={`mailto:${site.email}`}
-            className="link-draw w-fit text-lg tracking-[-0.02em] sm:ml-4"
+            className="link-draw block w-fit text-lg tracking-[-0.02em]"
           >
             {site.email}
           </a>
