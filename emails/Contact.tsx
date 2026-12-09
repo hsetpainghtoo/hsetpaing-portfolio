@@ -13,7 +13,7 @@ interface PortfolioContactEmailProps {
   name?: string;
   email: string;
   message?: string;
-  /** Set by the quick enquiry form, which has no name or message. */
+  /** Set by the quick enquiry form, which has no name. */
   need?: string;
   size?: string;
 }
