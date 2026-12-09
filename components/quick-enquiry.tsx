@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 
 const questions = ["What do you need?", "How big is the project?", "What's your email?"];
 
+const fieldClass =
+  "w-full border border-foreground/20 bg-background px-5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-foreground";
+
 function Choices({
   options,
   value,
@@ -41,9 +44,10 @@ function Choices({
 }
 
 /**
- * Three questions, one at a time: two taps, then an email address. The
- * address comes last, once the visitor has already started. It sits in the
- * footer, so it is on every page except /contact, which has the full form.
+ * Three questions, one at a time: two taps, then an email address and an
+ * optional note. The address comes last, once the visitor has already
+ * started. It sits in the footer, so it is on every page except /contact,
+ * which has the full form.
  */
 export function QuickEnquiry() {
   const onContactPage = usePathname() === "/contact";
@@ -51,6 +55,7 @@ export function QuickEnquiry() {
   const [need, setNeed] = useState("");
   const [size, setSize] = useState("");
   const [email, setEmail] = useState("");
+  const [note, setNote] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -81,7 +86,7 @@ export function QuickEnquiry() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ need, size, email: email.trim() }),
+        body: JSON.stringify({ need, size, email: email.trim(), message: note }),
       });
       if (response.ok) return setStatus("sent");
       setError(
@@ -139,23 +144,39 @@ export function QuickEnquiry() {
             <Choices options={enquirySizes} value={size} onPick={(v) => { setSize(v); go(2); }} />
           ) : (
             <form onSubmit={send}>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <label htmlFor="enquiry-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="enquiry-email"
-                  ref={inputRef}
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  aria-invalid={!!error}
-                  aria-describedby={error ? "enquiry-error" : undefined}
-                  placeholder="you@company.com"
-                  className="h-12 min-w-0 rounded-full sm:flex-1 border border-foreground/20 bg-background px-5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-foreground"
-                />
+              <label htmlFor="enquiry-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="enquiry-email"
+                ref={inputRef}
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={!!error}
+                aria-describedby={error ? "enquiry-error" : undefined}
+                placeholder="you@company.com"
+                className={cn(fieldClass, "h-12 rounded-full")}
+              />
+              {error && (
+                <p id="enquiry-error" role="alert" className="mt-3 text-sm text-destructive">
+                  {error}
+                </p>
+              )}
+              <label htmlFor="enquiry-note" className="mb-2 mt-5 block text-sm text-muted-foreground">
+                Anything I should know? (optional)
+              </label>
+              <textarea
+                id="enquiry-note"
+                rows={2}
+                maxLength={1000}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                className={cn(fieldClass, "block max-h-40 min-h-[4.75rem] resize-none rounded-3xl py-3 [field-sizing:content]")}
+              />
+              <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
                 <button
                   type="submit"
                   disabled={sending}
@@ -170,19 +191,14 @@ export function QuickEnquiry() {
                     )}
                   </span>
                 </button>
-              </div>
-              {error && (
-                <p id="enquiry-error" role="alert" className="mt-3 text-sm text-destructive">
-                  {error}
+                <p className="text-xs text-muted-foreground">
+                  Only used to reply to you. See the{" "}
+                  <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
+                    privacy note
+                  </Link>
+                  .
                 </p>
-              )}
-              <p className="mt-4 text-xs text-muted-foreground">
-                Only used to reply to you. See the{" "}
-                <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
-                  privacy note
-                </Link>
-                .
-              </p>
+              </div>
             </form>
           )}
         </div>

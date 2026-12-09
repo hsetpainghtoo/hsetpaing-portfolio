@@ -12,11 +12,12 @@ const contactSchema = z.object({
   message: z.string().min(5, "Message must be at least 5 characters"),
 });
 
-// The three-step form in the footer: two taps and an email address
+// The three-step form in the footer: two taps, an email address and an optional note
 const enquirySchema = z.object({
   need: z.enum(enquiryNeeds),
   size: z.enum(enquirySizes),
   email: z.string().email("Please enter a valid email address"),
+  message: z.string().trim().max(1000).optional(),
 });
 
 export async function POST(request: Request) {

@@ -17,7 +17,7 @@ const sections = [
   },
   {
     title: "The contact forms",
-    body: "If you use the form on the contact page, the name, email address and message you type are sent to my personal inbox by email. The short form at the bottom of the other pages sends your two answers and your email address the same way. They are not stored in a database and are not shared with anyone. I keep the email for as long as the conversation is useful.",
+    body: "If you use the form on the contact page, the name, email address and message you type are sent to my personal inbox by email. The short form at the bottom of the other pages sends your two answers, your email address and any note you add the same way. They are not stored in a database and are not shared with anyone. I keep the email for as long as the conversation is useful.",
   },
   {
     title: "Hosting and fonts",

@@ -27,7 +27,9 @@ const nav = [
  */
 export function Footer() {
   return (
-    <footer className="theme-light relative isolate mt-24 overflow-hidden rounded-t-[2rem] bg-background text-foreground md:mt-36 md:rounded-t-[3rem]">
+    /* No scroll anchoring: the enquiry's last step is taller, and the browser
+       would hold the text below it still and push the question off screen. */
+    <footer className="theme-light relative isolate mt-24 [overflow-anchor:none] overflow-hidden rounded-t-[2rem] bg-background text-foreground md:mt-36 md:rounded-t-[3rem]">
       {/* Meadow, held to the lower part of the sheet. */}
       <div
         aria-hidden="true"
