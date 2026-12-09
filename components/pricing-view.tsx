@@ -85,7 +85,7 @@ export function PricingView() {
 
       <div className="glass-field">
         {/* -------------------------------------------------------- Audience */}
-        <section className={cn(shell, gap)}>
+        <section className={cn(shell, gap, "pt-24 md:pt-36")}>
           <Heading text={copy.audience.label} />
           <p className="mt-6 mb-12 max-w-[60ch] text-lg text-muted-foreground md:mb-16">{copy.audience.intro}</p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
