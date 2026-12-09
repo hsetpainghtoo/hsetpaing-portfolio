@@ -88,7 +88,7 @@ export function PricingHero() {
       className="pricing-hero theme-dark relative overflow-clip rounded-b-[2rem] text-foreground md:rounded-b-[3rem]"
       style={{ background: "linear-gradient(to bottom, var(--background) 0%, #14191E 100%)" }}
     >
-      <div className={cn(shell, "relative pb-[72px] pt-36 sm:pb-[140px] md:pt-44 lg:pb-[180px]")}>
+      <div className={cn(shell, "relative pb-[72px] pt-36 sm:pb-[140px] md:pt-44 xl:flex xl:min-h-[min(100svh,68rem)] xl:flex-col xl:justify-center xl:pb-[180px]")}>
         {/* Above the flowers, so they never cover the copy or the buttons. */}
         <div className="relative z-40 max-w-[30rem]">
           <h1 className="display rise-in pb-1 text-[clamp(2.5rem,4.6vw,4rem)]" style={d(150)}>
@@ -111,10 +111,11 @@ export function PricingHero() {
           </div>
         </div>
 
-        {/* Below lg the preview sits under the copy; from lg it pins to the
-            right edge and runs off it, behind the flowers. */}
-        <div className="pricing-hero-preview relative z-10 mt-16 lg:absolute lg:-right-[12%] lg:top-32 lg:mt-0 lg:w-[68%]">
-          <div className="liquid-glass mx-auto aspect-[3/4] w-full max-w-[1100px] overflow-hidden rounded-2xl p-2 sm:aspect-[16/10] sm:p-3 lg:aspect-[16/9]">
+        {/* Below xl the preview sits under the copy; from xl it pins to the
+            right edge and runs off it, behind the flowers. Centred with auto
+            margins, because the drift animation owns `translate`. */}
+        <div className="pricing-hero-preview relative z-10 mt-16 xl:absolute xl:-right-[12%] xl:bottom-16 xl:top-32 xl:my-auto xl:h-fit xl:w-[68%]">
+          <div className="liquid-glass mx-auto aspect-[3/4] w-full max-w-[1100px] overflow-hidden rounded-2xl p-2 sm:aspect-[16/10] sm:p-3 xl:aspect-[16/9]">
             <div className="grid h-full grid-cols-1 gap-2 sm:grid-cols-[minmax(220px,320px)_1fr] sm:gap-3">
               <div className="hidden min-h-0 sm:block">
                 <PricingChat />
