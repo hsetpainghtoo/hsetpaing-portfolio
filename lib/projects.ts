@@ -28,9 +28,9 @@ export const projects: Project[] = [
       "A showcase platform for vibe-coded software projects. Every project page is free to read; a one-time Stripe Checkout payment unlocks the creator's deep dive into its architecture, data flow and tech debt. Creators write that report with their own AI coding tool from a ready-made prompt, and each upload is format-checked and scanned for leaked secrets before it can be published. Paid sections are rendered on the server only after an access check, so locked content never reaches the browser. Currently in beta, with payments in Stripe test mode.",
     image: "/underhood_project.png",
     imageAlt:
-      "Underhood home page: the headline \"See what's under the hood.\" beside four stacked layers labelled Interface, Server, Database and Payments",
+      "Underhood home page: the headline \"See how AI-built apps really work.\" over a person with a laptop on a grassy clifftop, beside a project card with locked Architecture, Data flow and Prompts sections",
     technologies: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Stripe", "Three.js"],
-    liveUrl: "https://underhood-app.vercel.app",
+    liveUrl: "https://underhood-dev.vercel.app",
     githubUrl: "#",
   },
   {
