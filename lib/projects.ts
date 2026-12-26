@@ -171,7 +171,7 @@ export const site = {
   name: "Hset Paing Htoo",
   /* The one production address. Canonicals, the sitemap and robots.txt all
      read it, so switching to a custom domain is a one-line change. */
-  url: "https://hsetpaing-portfolio.vercel.app",
+  url: "https://hsetpainghtoo.dev",
   email: "hsetpainghtoo218@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/hsetpainghtoo" },
